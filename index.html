@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e7c86">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Révisions CEJM</title>
+<style>
+:root{--iv:#fbf6e9;--or:#e8742a;--bl:#0e7c86;--tx:#26323a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--iv);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+header{background:var(--bl);color:#fff;padding:14px 16px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:1.25rem}header p{margin:2px 0 0;font-size:.85rem}
+main{padding:14px;max-width:640px;margin:auto}
+h2{font-size:1.05rem;margin:18px 0 6px}h3{font-size:1rem;margin:14px 0 6px;color:var(--bl)}
+button{font:inherit;cursor:pointer}
+.bar{height:12px;background:#e9dfc6;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--or)}
+.sm{font-size:.85rem;margin:4px 0 10px}
+.card,.back{display:block;width:100%;text-align:left;background:#fff;color:var(--tx);border:2px solid;border-left-width:8px;border-radius:16px;padding:14px;margin:8px 0;min-height:56px}
+.back{border:0;background:#e9dfc6;border-radius:14px;min-height:48px;width:auto;padding:10px 16px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0;position:sticky;top:0;background:var(--iv);z-index:2}
+.tab{flex:0 0 auto;border:0;border-radius:20px;padding:12px 16px;background:#e9dfc6;color:var(--tx);min-height:48px}
+.tab.on{background:var(--or);color:#fff}
+.box{background:#fff;border-radius:16px;padding:12px;margin:10px 0}
+.keep{background:#fff4e6;border:2px solid var(--or)}
+.tw{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;font-size:.8rem;width:100%}
+th,td{border:1px solid #d9cfb4;padding:6px;text-align:left;vertical-align:top}th{background:#d7eef0}
+svg{width:100%;height:auto;display:block;margin:6px 0}
+.rep,.show{display:block;width:100%;text-align:left;background:#fff;border:2px solid #cfc5aa;border-radius:14px;padding:14px;margin:8px 0;min-height:52px;color:var(--tx)}
+.show{background:var(--bl);color:#fff;border-color:var(--bl);min-height:48px}
+.rep.ok{background:#2f9e44;border-color:#2f9e44;color:#fff}
+.rep.ko{background:#d62828;border-color:#d62828;color:#fff}
+.exp,.corr{background:#e7f5f6;border-radius:12px;padding:10px;margin:8px 0;font-size:.92rem}
+.fc{border-radius:18px;min-height:120px;padding:16px;margin:10px 0;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;background:var(--bl);color:#fff;font-weight:600}
+.fc.flip{background:var(--or);font-weight:400}
+.pts{color:var(--or);font-weight:700}
+footer{text-align:center;font-size:.8rem;padding:18px;color:#5a6670}
+</style></head><body>
+<header><h1 id="h1"></h1><p id="h2"></p></header>
+<main id="app"></main><footer id="foot"></footer>
+<script>
+const CFG={matiere:"CEJM",niveau:"BTS",lycee:"Nom du lycée",ville:"Ville",cle:"revisions-v1"};
+const THEMES=[{id:4,nom:"Thème 4 – Le numérique",c:"#0e7c86"}];
+const TABS=["Cours","Cas BAC","QCM","Vrai / Faux","Flashcards"];
+const CHAPS=[{
+id:"c21",theme:4,titre:"Chapitre 21 · La protection des actifs immatériels",
+intro:"Une entreprise numérique repose sur des biens sans existence physique : site web, adresse en ligne, logiciels, fichiers de données. Ils ont une vraie valeur mais se copient en quelques clics, d’où des risques de piratage et de détournement. Le droit propose une protection différente selon chaque type d’actif.",
+sections:[
+{t:"1. Les actifs immatériels et leurs menaces",
+svg:`<svg viewBox="0 0 320 90" role="img" aria-label="Site, domaine, logiciel, base de données"><g fill="none" stroke="#0e7c86" stroke-width="3"><rect x="14" y="10" width="52" height="40" rx="6"/><path d="M14 22h52"/><circle cx="120" cy="30" r="20"/><path d="M174 18l-14 12 14 12M206 18l14 12-14 12M196 14l-8 32"/><ellipse cx="270" cy="18" rx="24" ry="8"/><path d="M246 18v24c0 9 48 9 48 0V18"/></g><text x="120" y="37" font-size="20" text-anchor="middle" fill="#e8742a">@</text><g font-size="12" text-anchor="middle" fill="#26323a"><text x="40" y="74">Site</text><text x="120" y="74">Domaine</text><text x="190" y="74">Logiciel</text><text x="270" y="74">Base</text></g></svg>`,
+html:`<div class="tw"><table><tr><th>Actif</th><th>Intérêt</th><th>Menace</th></tr><tr><td>Site web</td><td>Toucher plus de clients, proposer des services en ligne</td><td>Copie de l’œuvre</td></tr><tr><td>Nom de domaine</td><td>Être retrouvé sur Internet</td><td>Cybersquatting, typosquatting</td></tr><tr><td>Logiciel</td><td>Produire et servir les clients plus vite</td><td>Copie illicite, fuite du code source</td></tr><tr><td>Base de données</td><td>Stocker et classer l’information</td><td>Vol, extraction massive</td></tr></table></div><p>Le <b>typosquatting</b> consiste à réserver une adresse presque identique à celle d’une entreprise connue (une lettre change) pour récupérer ses visiteurs.</p>`},
+{t:"2. Le droit d’auteur et les recours",
+svg:`<svg viewBox="0 0 320 110" role="img" aria-label="Droit d’auteur : patrimonial et moral"><g stroke="#0e7c86" stroke-width="2.5" fill="#fff"><rect x="105" y="6" width="110" height="30" rx="10"/><rect x="10" y="66" width="140" height="38" rx="10"/><rect x="170" y="66" width="140" height="38" rx="10"/></g><path d="M130 36L80 66M190 36l50 30" stroke="#e8742a" stroke-width="3" fill="none"/><g font-size="12" text-anchor="middle" fill="#26323a"><text x="160" y="26">Droit d’auteur</text><text x="80" y="83">Patrimonial</text><text x="80" y="97" font-size="10">exploiter, être payé</text><text x="240" y="83">Moral</text><text x="240" y="97" font-size="10">paternité, intégrité</text></g></svg>`,
+html:`<p>Le droit d’auteur naît <b>automatiquement</b> à la création, sans formalité. Garder une preuve de date reste utile (dépôt auprès d’un organisme comme l’APP).</p><div class="tw"><table><tr><th></th><th>Concurrence déloyale</th><th>Contrefaçon</th></tr><tr><td>Nature</td><td>Faute civile</td><td>Civile et pénale</td></tr><tr><td>Cible</td><td>Clientèle détournée</td><td>Atteinte au droit</td></tr><tr><td>Sanctions</td><td>Dommages-intérêts, arrêt des actes, publication du jugement</td><td>Amende, prison, dommages-intérêts, cessation, destruction des copies</td></tr></table></div>`},
+{t:"3. Domaine, bases de données et salariés",
+svg:`<svg viewBox="0 0 320 80" role="img" aria-label="De la réservation à la contrefaçon"><g stroke="#0e7c86" stroke-width="2.5" fill="#fff"><rect x="6" y="20" width="88" height="40" rx="10"/><rect x="116" y="20" width="88" height="40" rx="10"/><rect x="226" y="20" width="88" height="40" rx="10"/></g><path d="M96 40h18M206 40h18" stroke="#e8742a" stroke-width="3"/><g font-size="11" text-anchor="middle" fill="#26323a"><text x="50" y="44">Réservation</text><text x="160" y="38">Marque</text><text x="160" y="52">INPI</text><text x="270" y="38">Action en</text><text x="270" y="52">contrefaçon</text></g></svg>`,
+html:`<div class="tw"><table><tr><th>Cas</th><th>Protection</th></tr><tr><td>Nom de domaine</td><td>Réservation chez un registrar accrédité, « premier arrivé, premier servi ». Seule une marque (10 ans, renouvelable) ouvre la contrefaçon.</td></tr><tr><td>Base : structure</td><td>Droit d’auteur si elle est originale</td></tr><tr><td>Base : contenu</td><td>Droit « sui generis » contre l’extraction substantielle ou répétée</td></tr><tr><td>Salarié créateur</td><td>Il détient le droit d’auteur ; pour un logiciel de sa mission, les droits patrimoniaux passent d’office à l’employeur</td></tr></table></div>`}],
+retenir:["Site et logiciel sont protégés par le droit d’auteur, né dès la création.","Droit patrimonial = exploiter et être payé ; droit moral = paternité et intégrité, non cessible.","Contrefaçon (civile et pénale) et concurrence déloyale (civile) sont deux recours distincts.","Un nom de domaine seul n’ouvre pas la contrefaçon : il faut l’enregistrer comme marque.","Base de données : structure (droit d’auteur) et contenu (droit sui generis)."],
+cas:{orga:"Nuage & Fils est une SAS fictive de vente en ligne de linge de maison (14 salariés), dont l’adresse web est nuage-et-fils.fr.",
+svg:`<svg viewBox="0 0 320 130" role="img" aria-label="CA en ligne : 50, 44, 38 milliers d’euros"><rect x="50" y="10" width="50" height="100" rx="6" fill="#0e7c86"/><rect x="135" y="22" width="50" height="88" rx="6" fill="#e8742a"/><rect x="220" y="34" width="50" height="76" rx="6" fill="#e8742a"/><path d="M20 110h290" stroke="#26323a" stroke-width="2"/><g font-size="12" text-anchor="middle" fill="#26323a"><text x="75" y="126">Fév.</text><text x="160" y="126">Mars</text><text x="245" y="126">Avril</text></g><g font-size="13" text-anchor="middle" fill="#fff"><text x="75" y="30">50 k€</text><text x="160" y="42">44 k€</text><text x="245" y="54">38 k€</text></g></svg>`,
+docs:[{t:"Document 1 · Note interne",html:`<p>Début mars, la direction découvre que Fil Express, un concurrent, a réservé nuage-et-fil.fr (le « s » final a disparu) et y affiche ses propres produits dans les mêmes couleurs. L’application de gestion des commandes a été codée par Inès, développeuse salariée, pendant ses heures de travail et dans le cadre de sa mission. En avril, un ex-prestataire, qui avait eu accès au code, le publie sur un forum.</p>`},
+{t:"Document 2 · Suivi mensuel",html:`<div class="tw"><table><tr><th>Mois</th><th>Visites site officiel</th><th>Visites site imité</th><th>CA en ligne (€)</th></tr><tr><td>Février</td><td>12 000</td><td>0</td><td>50 000</td></tr><tr><td>Mars</td><td>10 200</td><td>1 800</td><td>44 000</td></tr><tr><td>Avril</td><td>8 900</td><td>3 100</td><td>38 000</td></tr></table></div>`}],
+qs:[{q:"Calculez la baisse du CA en ligne entre février et avril (en € et en %), puis montrez le lien avec le site imité.",p:2,c:"Baisse = 50 000 − 38 000 = 12 000 €, soit 12 000 / 50 000 = 24 %. Les visites perdues par le site officiel (12 000 − 8 900 = 3 100) égalent les visites du site imité en avril : la clientèle a été détournée."},
+{q:"Qualifiez la pratique de Fil Express, puis indiquez le fondement de l’action de Nuage & Fils et ce qu’elle peut obtenir.",p:3,c:"Réserver une adresse quasi identique est du typosquatting, forme de cybersquatting. Nuage & Fils n’a pas de marque sur son nom de domaine : pas de contrefaçon possible. Elle agit en concurrence déloyale (responsabilité civile) pour obtenir des dommages-intérêts (clientèle perdue, image), l’arrêt des pratiques et la publication du jugement. Pour l’avenir, elle peut enregistrer sa marque à l’INPI."},
+{q:"Qui détient les droits sur l’application d’Inès ? Quelles actions contre l’ex-prestataire ?",p:4,c:"C’est un logiciel créé par une salariée, dans sa mission et sur son temps de travail : les droits patrimoniaux reviennent automatiquement à l’entreprise. Inès garde le droit moral, qui ne se cède pas. Publier le code viole le droit d’auteur : action en contrefaçon (sanctions pénales, dommages-intérêts, cessation) et, si des clients sont détournés, concurrence déloyale."}]},
+qcm:[
+{q:"Quand naît le droit d’auteur sur un site Internet ?",o:["Au dépôt à l’INPI","À l’enregistrement chez l’AFNIC","Dès la création, sans démarche","Après un jugement"],a:2,e:"Le droit d’auteur est automatique ; seule la preuve de date est conseillée."},
+{q:"Que permet le droit moral ?",o:["Revendiquer la paternité et s’opposer à la dénaturation","Vendre l’œuvre à son seul profit","Réserver un nom de domaine","Obtenir des dommages-intérêts d’office"],a:0,e:"Le droit moral protège le lien personnel entre l’auteur et son œuvre."},
+{q:"Comment un nom de domaine est-il attribué ?",o:["Au plus offrant","Au commerçant le plus ancien","Au seul titulaire d’une marque","Au premier qui le réserve"],a:3,e:"Règle du « premier arrivé, premier servi » : il faut vérifier la disponibilité."},
+{q:"Sans marque, sur quel fondement le titulaire d’un nom de domaine agit-il ?",o:["La contrefaçon","La concurrence déloyale","Le droit sui generis","La dévolution des droits"],a:1,e:"La réservation ne crée pas de titre de propriété intellectuelle."},
+{q:"Que protège le droit sui generis ?",o:["La structure originale d’une base","Le logo de l’entreprise","Le nom de domaine","Le contenu d’une base contre l’extraction"],a:3,e:"Il sanctionne l’extraction substantielle ou répétée du contenu."},
+{q:"Un salarié crée un logiciel dans sa mission, sur son temps de travail. Les droits patrimoniaux :",o:["Reviennent automatiquement à l’employeur","Restent au salarié, à racheter","Sont partagés à parts égales","Tombent dans le domaine public"],a:0,e:"Exception prévue pour les logiciels ; le droit moral reste au salarié."}],
+vf:[
+{q:"Le droit d’auteur sur un logiciel exige un dépôt préalable.",a:false,e:"Il naît dès la création, sans formalité."},
+{q:"Le typosquatting consiste à réserver une adresse très proche de celle d’une entreprise connue.",a:true,e:"Une faute de frappe courante attire les visiteurs vers le site du squatteur."},
+{q:"Sans marque, le titulaire d’un nom de domaine peut agir en contrefaçon.",a:false,e:"Seule la concurrence déloyale est ouverte, sauf marque enregistrée."},
+{q:"Un salarié peut céder son droit moral à son employeur.",a:false,e:"Le droit moral ne peut pas être cédé."},
+{q:"Une marque enregistrée à l’INPI donne un monopole de dix ans, renouvelable.",a:true,e:"Elle permet aussi d’agir en contrefaçon."}],
+fc:[["Droit patrimonial","Prérogative d’exploiter l’œuvre (la reproduire, la représenter) et d’en tirer une rémunération."],
+["Droit moral","Prérogative personnelle : décider de la divulgation, revendiquer la paternité, s’opposer à la dénaturation. Non cessible."],
+["Cybersquatting","Réservation d’un nom de domaine évoquant une marque ou un nom pour en tirer profit ou nuire."],
+["Contrefaçon","Atteinte à un droit de propriété intellectuelle, sanctionnée pénalement et civilement."],
+["Concurrence déloyale","Faute civile qui détourne la clientèle d’un concurrent ; ouvre droit à des dommages-intérêts."],
+["Droit sui generis","Droit spécifique protégeant le contenu d’une base de données contre le pillage."]]
+}];
+/* ---- moteur unique ---- */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let P={};try{P=JSON.parse(localStorage.getItem(CFG.cle))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(CFG.cle,JSON.stringify(P))}catch(e){}};
+const mark=(c,k)=>{(P[c]=P[c]||{})[k]=1;save()};
+const has=(c,k)=>!!(P[c]&&P[c][k]);
+const valid=c=>["qcm","vf","fc"].every(k=>has(c.id,k));
+const app=$("#app");
+$("#h1").textContent="Révisions "+CFG.matiere;$("#h2").textContent=CFG.niveau;
+$("#foot").textContent="Révisions BAC · "+CFG.lycee+" · "+CFG.ville;
+function home(){
+ const n=CHAPS.filter(valid).length,pct=Math.round(100*n/CHAPS.length);
+ app.innerHTML=`<div class="bar"><i style="width:${pct}%"></i></div><p class="sm">${n}/${CHAPS.length} chapitre(s) validé(s) · ${pct} %</p>`+
+ THEMES.map(t=>`<h2 style="color:${t.c}">${t.nom}</h2>`+CHAPS.filter(c=>c.theme==t.id).map(c=>`<button class="card" data-id="${c.id}" style="border-color:${t.c}"><b>${c.titre}</b><br><span class="sm">${valid(c)?"✅ Validé":"QCM "+(has(c.id,"qcm")?"✓":"·")+" Vrai/Faux "+(has(c.id,"vf")?"✓":"·")+" Cartes "+(has(c.id,"fc")?"✓":"·")}</span></button>`).join("")).join("")+
+ `<div class="box"><b>Installer l’appli</b><br>Android (Chrome) : menu ⋮ puis « Installer l’application ».<br>iPhone (Safari) : bouton Partager puis « Sur l’écran d’accueil ».</div>`;
+ $$(".card").forEach(b=>b.onclick=()=>chap(b.dataset.id));
+}
+function chap(id,tab=0){
+ const c=CHAPS.find(x=>x.id===id);
+ app.innerHTML=`<button class="back">← Retour</button><h2>${c.titre}</h2><div class="tabs">${TABS.map((t,i)=>`<button class="tab${i==tab?" on":""}" data-t="${i}">${t}</button>`).join("")}</div><div id="panel"></div>`;
+ $(".back").onclick=home;
+ $$(".tab").forEach(b=>b.onclick=()=>chap(id,+b.dataset.t));
+ const p=$("#panel");
+ [cours,cas,x=>quiz(x,"qcm"),x=>quiz(x,"vf"),cartes][tab](c,p);
+}
+function cours(c,p){
+ p.innerHTML=`<p>${c.intro}</p>`+c.sections.map(s=>`<h3>${s.t}</h3>${s.svg}${s.html}`).join("")+`<div class="box keep"><b>À retenir</b><ol>${c.retenir.map(r=>`<li>${r}</li>`).join("")}</ol></div>`;
+}
+function cas(c,p){
+ const k=c.cas;
+ p.innerHTML=`<div class="box"><b>Organisation :</b> ${k.orga}</div>`+k.docs.map(d=>`<h3>${d.t}</h3>${d.html}`).join("")+`<p class="sm">CA en ligne, en milliers d’euros</p>${k.svg}`+
+ k.qs.map((q,i)=>`<div class="q box"><p><b>Question ${i+1}</b> <span class="pts">(${q.p} pts)</span><br>${q.q}</p><button class="show">Voir la correction</button><div class="corr" hidden>${q.c}</div></div>`).join("");
+ $$(".q",p).forEach(b=>{const t=$(".show",b),r=$(".corr",b);t.onclick=()=>{r.hidden=!r.hidden;t.textContent=r.hidden?"Voir la correction":"Masquer la correction"}});
+}
+function quiz(c,kind,p=$("#panel")){
+ const items=c[kind],ch=it=>kind==="vf"?["Vrai","Faux"]:it.o,good=it=>kind==="vf"?(it.a?0:1):it.a;
+ let score=0,n=0;
+ p.innerHTML=items.map((it,i)=>`<div class="q" data-i="${i}"><p><b>${i+1}.</b> ${it.q}</p>${ch(it).map((o,j)=>`<button class="rep" data-j="${j}">${o}</button>`).join("")}<div class="exp" hidden>${it.e}</div></div>`).join("")+`<div class="box" id="score"></div>`;
+ $$(".q",p).forEach(q=>{
+  const it=items[+q.dataset.i],bs=$$(".rep",q);
+  bs.forEach(b=>b.onclick=()=>{
+   if(q.dataset.done)return;q.dataset.done=1;
+   const j=+b.dataset.j,g=good(it);
+   bs.forEach(x=>x.disabled=true);
+   bs[g].classList.add("ok");
+   if(j===g)score++;else b.classList.add("ko");
+   $(".exp",q).hidden=false;n++;
+   if(n===items.length){$("#score",p).innerHTML=`<b>Score : <span id="sc">${score}</span> / ${items.length}</b>`;mark(c.id,kind)}
+  });
+ });
+}
+function cartes(c,p){
+ const seen=new Set();
+ p.innerHTML=`<p class="sm" id="cnt">Retournez les ${c.fc.length} cartes (0/${c.fc.length}).</p>`+c.fc.map((f,i)=>`<div class="fc" data-i="${i}">${f[0]}</div>`).join("");
+ $$(".fc",p).forEach(d=>d.onclick=()=>{
+  const i=+d.dataset.i,f=c.fc[i],on=d.classList.toggle("flip");
+  d.textContent=on?f[1]:f[0];seen.add(i);
+  $("#cnt").textContent=`Cartes vues : ${seen.size}/${c.fc.length}.`;
+  if(seen.size===c.fc.length)mark(c.id,"fc");
+ });
+}
+home();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
